@@ -1,0 +1,3 @@
+# Pacote para classes de exceção customizadas
+# Exemplo: ApiException.java, GlobalExceptionHandler.java
+

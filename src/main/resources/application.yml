@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: doc-chatbank
+
+server:
+  port: 8080
+
+# Configurações de autenticação
+api:
+  auth:
+    url: https://auth.exemplo.com
+    client-id: ${AUTH_CLIENT_ID:seu-client-id}
+    client-secret: ${AUTH_CLIENT_SECRET:seu-client-secret}
+  
+  # Configurações da API de contas
+  account:
+    url: https://api.exemplo.com
+  
+  # Configurações da API de pagamentos
+  payment:
+    url: https://api.exemplo.com
+  
+  # Configuração da API de exemplo
+  exemplo:
+    url: https://api.exemplo.com
+
+# Configurações de mTLS
+mtls:
+  keystore:
+    path: classpath:keystore.p12
+    password: changeit
+    type: PKCS12
+  truststore:
+    path: classpath:truststore.jks
+    password: changeit
+    type: JKS
+
+# Configurações do Feign
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+        loggerLevel: basic
+
+# Configurações do Spring AI (OpenAI)
+spring:
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:your-api-key-here}
+      chat:
+        options:
+          model: gpt-4-turbo-preview
+          temperature: 0.7
+          max-tokens: 2000
+    
+    # Configurações do MCP Server (Model Context Protocol)
+    mcp:
+      server:
+        enabled: true
+        port: 8081
+        # Habilita descoberta automática de @Tool
+        tool-discovery:
+          enabled: true
+          base-packages:
+            - com.chatbank.service
+
